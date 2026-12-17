@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fixora — Local Skilled Worker Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=3" />
+  <style>
+    .mode-view { display: none; }
+    .mode-view.active-view { display: block; }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <!-- Top Header Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-title-row">
+          <span class="topbar-icon" aria-hidden="true">🔧</span>
+          <h1 class="topbar-brand">Fixora</h1>
+        </div>
+        <p class="topbar-sub">Local Skilled Worker Marketplace • Transparent Pricing • OTP Safety</p>
+      </div>
+      <div class="topbar-right">
+        <span class="badge-247">24/7<br />Service</span>
+      </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero-card">
+      <h2 class="hero-title">Fixora</h2>
+      <p class="hero-services">
+        Home &amp; Local Services — Plumber, Electrician, Mason, Carpenter, Painter &amp; AC Mechanic
+      </p>
+      <p class="hero-features">
+        Verified Skilled Workers • Clear Price Breakdown • Safe Service OTP
+      </p>
+    </section>
+
+    <!-- Quick Services Filter -->
+    <section class="quick-services" aria-label="Quick Services">
+      <h3 class="section-heading">Quick Services (click to filter)</h3>
+      <div class="service-btn-list" id="quickServiceList">
+        <button type="button" class="service-btn active" onclick="selectService('Plumber', this)">
+          <span class="srv-icon" aria-hidden="true">🔧</span>
+          <span>Plumber</span>
+        </button>
+        <button type="button" class="service-btn" onclick="selectService('Electrician', this)">
+          <span class="srv-icon" aria-hidden="true">⚡</span>
+          <span>Electrician</span>
+        </button>
+        <button type="button" class="service-btn" onclick="selectService('Mason', this)">
+          <span class="srv-icon" aria-hidden="true">🧱</span>
+          <span>Mason</span>
+        </button>
+        <button type="button" class="service-btn" onclick="selectService('Carpenter', this)">
+          <span class="srv-icon" aria-hidden="true">🪑</span>
+          <span>Carpenter</span>
+        </button>
+        <button type="button" class="service-btn" onclick="selectService('Painter', this)">
+          <span class="srv-icon" aria-hidden="true">🎨</span>
+          <span>Painter</span>
+        </button>
+        <button type="button" class="service-btn" onclick="selectService('AC Mechanic', this)">
+          <span class="srv-icon" aria-hidden="true">❄️</span>
+          <span>AC Mechanic</span>
+        </button>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Mode Switcher -->
+    <nav class="mode-section" id="modeSelector" aria-label="Application Modes">
+      <label class="radio-option selected" onclick="switchFixoraMode('Book Worker')">
+        <input type="radio" name="appMode" value="Book Worker" checked />
+        <span class="radio-dot"></span>
+        <span class="radio-label">Book Worker</span>
+      </label>
+
+      <label class="radio-option" onclick="switchFixoraMode('Join as Worker')">
+        <input type="radio" name="appMode" value="Join as Worker" />
+        <span class="radio-dot"></span>
+        <span class="radio-label">Join as Worker</span>
+      </label>
+
+      <label class="radio-option" onclick="switchFixoraMode('Worker Portal')">
+        <input type="radio" name="appMode" value="Worker Portal" />
+        <span class="radio-dot"></span>
+        <span class="radio-label">Worker Portal</span>
+      </label>
+
+      <label class="radio-option" onclick="switchFixoraMode('My Bookings')">
+        <input type="radio" name="appMode" value="My Bookings" />
+        <span class="radio-dot"></span>
+        <span class="radio-label">My Bookings</span>
+      </label>
+    </nav>
+
+    <!-- Main Dynamic Content -->
+    <main class="booking-section">
+      <h2 class="booking-heading" id="mainFormHeading">Available Skilled Workers Near You</h2>
+
+      <!-- 1. Book Worker -->
+      <section id="view-book-worker" class="mode-view active-view">
+        <form id="fixoraForm" class="form-stack" onsubmit="handleBookingSubmit(event)">
+          <div class="field-group">
+            <label for="serviceSelect" class="field-label">Select Service</label>
+            <select id="serviceSelect" name="service" class="field-input select-input" onchange="syncServiceSelect(this.value)">
+              <option value="Plumber" selected>Plumber</option>
+              <option value="Electrician">Electrician</option>
+              <option value="Mason">Mason</option>
+              <option value="Carpenter">Carpenter</option>
+              <option value="Painter">Painter</option>
+              <option value="AC Mechanic">AC Mechanic</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="areaInput" class="field-label">Filter by Area (optional)</label>
+            <input
+              type="text"
+              id="areaInput"
+              name="area"
+              class="field-input"
+              placeholder="e.g., Salt Lake, Howrah..."
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="budgetInput" class="field-label">Max Total Budget (Rs)</label>
+            <div class="stepper-box">
+              <input
+                type="number"
+                id="budgetInput"
+                name="budget"
+                class="stepper-value"
+                value="1500"
+                min="100"
+                step="100"
+              />
+              <div class="stepper-btns">
+                <button type="button" class="step-btn" onclick="changeBudget(-100)" aria-label="Decrease budget">−</button>
+                <button type="button" class="step-btn" onclick="changeBudget(100)" aria-label="Increase budget">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group checkbox-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="anyBudgetCheck" name="any_budget" onchange="toggleAnyBudget(this.checked)" />
+              <span class="custom-box"></span>
+              <span>Any Budget</span>
+            </label>
+          </div>
+
+          <div class="field-group">
+            <label for="customerName" class="field-label">Your Name *</label>
+            <input
+              type="text"
+              id="customerName"
+              name="name"
+              class="field-input"
+              placeholder="Enter your name"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="customerAddress" class="field-label">Your Address *</label>
+            <input
+              type="text"
+              id="customerAddress"
+              name="address"
+              class="field-input"
+              placeholder="Enter your address"
+              required
+            />
+          </div>
+
+          <button type="submit" class="submit-btn" id="submitBtn">
+            Find &amp; Book Worker
+          </button>
+        </form>
+        <div id="statusMessage" class="status-box" aria-live="polite"></div>
+      </section>
+
+      <!-- 2. Join as Worker -->
+      <section id="view-join-worker" class="mode-view">
+        <form id="joinWorkerForm" class="form-stack" onsubmit="handleJoinSubmit(event)">
+          <div class="field-group">
+            <label for="workerName" class="field-label">Full Name *</label>
+            <input
+              type="text"
+              id="workerName"
+              name="worker_name"
+              class="field-input"
+              placeholder="Enter worker full name"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="workerSkill" class="field-label">Primary Service Skill</label>
+            <select id="workerSkill" name="worker_skill" class="field-input select-input">
+              <option value="Plumber">Plumber</option>
+              <option value="Electrician">Electrician</option>
+              <option value="Mason">Mason</option>
+              <option value="Carpenter">Carpenter</option>
+              <option value="Painter">Painter</option>
+              <option value="AC Mechanic">AC Mechanic</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="workerArea" class="field-label">Service Area *</label>
+            <input
+              type="text"
+              id="workerArea"
+              name="worker_area"
+              class="field-input"
+              placeholder="e.g., Madhyamgram, Barasat, Salt Lake..."
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="workerRate" class="field-label">Base Service Charge (Rs)</label>
+            <input
+              type="number"
+              id="workerRate"
+              name="worker_rate"
+              class="field-input"
+              value="500"
+              min="100"
+              step="50"
+            />
+          </div>
+
+          <button type="submit" class="submit-btn">Register as Worker</button>
+        </form>
+        <div id="joinStatusMessage" class="status-box" aria-live="polite"></div>
+      </section>
+
+      <!-- 3. Worker Portal -->
+      <section id="view-worker-portal" class="mode-view">
+        <div class="portal-card">
+          <p class="portal-text">
+            Check assigned service requests, update availability, and verify customer OTP codes.
+          </p>
+          <div class="field-group">
+            <label for="workerPhoneId" class="field-label">Worker ID / Mobile Number</label>
+            <input
+              type="text"
+              id="workerPhoneId"
+              class="field-input"
+              placeholder="Enter your Worker ID or Phone"
+            />
+          </div>
+          <button type="button" class="submit-btn" onclick="checkWorkerJobs()">Check Assigned Jobs</button>
+          <div id="portalStatusMessage" class="status-box" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 4. My Bookings -->
+      <section id="view-my-bookings" class="mode-view">
+        <div class="portal-card">
+          <p class="portal-text">Your confirmed service bookings and safety OTP codes:</p>
+          <div id="bookingsList" class="bookings-list">
+            <div class="bookings-empty">No bookings placed yet in this session.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <script>
+    const fixoraBookings = [];
+
+    const modeViewMap = {
+      "Book Worker": "view-book-worker",
+      "Join as Worker": "view-join-worker",
+      "Worker Portal": "view-worker-portal",
+      "My Bookings": "view-my-bookings"
+    };
+
+    const modeHeadingMap = {
+      "Book Worker": "Available Skilled Workers Near You",
+      "Join as Worker": "Join Fixora as a Skilled Worker",
+      "Worker Portal": "Worker Portal",
+      "My Bookings": "My Bookings"
+    };
+
+    function switchFixoraMode(modeName) {
+      if (!modeViewMap[modeName]) return;
+
+      document.querySelectorAll(".radio-option").forEach((opt) => {
+        const radio = opt.querySelector('input[type="radio"]');
+        const matched = radio && radio.value === modeName;
+        opt.classList.toggle("selected", matched);
+        if (radio && matched) radio.checked = true;
+      });
+
+      Object.entries(modeViewMap).forEach(([key, viewId]) => {
+        const el = document.getElementById(viewId);
+        if (el) {
+          el.classList.toggle("active-view", key === modeName);
+        }
+      });
+
+      const headingEl = document.getElementById("mainFormHeading");
+      if (headingEl && modeHeadingMap[modeName]) {
+        headingEl.textContent = modeHeadingMap[modeName];
+      }
+    }
+
+    function selectService(serviceName, btnEl) {
+      document.querySelectorAll(".service-btn").forEach((b) => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+
+      const sel = document.getElementById("serviceSelect");
+      const wSkill = document.getElementById("workerSkill");
+      if (sel) sel.value = serviceName;
+      if (wSkill) wSkill.value = serviceName;
+    }
+
+    function syncServiceSelect(serviceName) {
+      document.querySelectorAll(".service-btn").forEach((b) => {
+        const label = b.querySelector("span:last-child");
+        b.classList.toggle("active", label && label.textContent.trim() === serviceName);
+      });
+      const wSkill = document.getElementById("workerSkill");
+      if (wSkill) wSkill.value = serviceName;
+    }
+
+    function changeBudget(delta) {
+      const input = document.getElementById("budgetInput");
+      if (!input) return;
+      const current = parseInt(input.value, 10) || 1500;
+      input.value = Math.max(100, current + delta);
+    }
+
+    function toggleAnyBudget(checked) {
+      const input = document.getElementById("budgetInput");
+      if (!input) return;
+      input.disabled = checked;
+      input.style.opacity = checked ? "0.55" : "1";
+    }
+
+    function renderFixoraBookings() {
+      const listEl = document.getElementById("bookingsList");
+      if (!listEl) return;
+      if (fixoraBookings.length === 0) {
+        listEl.innerHTML = '<div class="bookings-empty">No bookings placed yet in this session.</div>';
+        return;
+      }
+      listEl.innerHTML = fixoraBookings
+        .map(
+          (b) => `
+            <div class="booking-item">
+              <strong>${b.service}</strong> — ${b.name} (${b.budget})
+              <span class="booking-meta">Address: ${b.address} • Safety OTP: <strong>${b.otp}</strong></span>
+            </div>
+          `
+        )
+        .join("");
+    }
+
+    function handleBookingSubmit(event) {
+      event.preventDefault();
+      const service = document.getElementById("serviceSelect")?.value || "Plumber";
+      const area = document.getElementById("areaInput")?.value.trim() || "";
+      const name = document.getElementById("customerName")?.value.trim() || "";
+      const address = document.getElementById("customerAddress")?.value.trim() || "";
+      const isAny = document.getElementById("anyBudgetCheck")?.checked;
+      const budgetVal = parseInt(document.getElementById("budgetInput")?.value, 10) || 1500;
+      const budget = isAny ? "Any Budget" : `Rs ${budgetVal}`;
+      const otp = Math.floor(1000 + Math.random() * 9000);
+      const fullAddress = area ? `${address} (${area})` : address;
+
+      fixoraBookings.unshift({ service, name, address: fullAddress, budget, otp });
+      renderFixoraBookings();
+
+      const msgEl = document.getElementById("statusMessage");
+      if (msgEl) {
+        msgEl.textContent = `${service} (${budget}) booked for ${name}. Service OTP: ${otp}`;
+      }
+    }
+
+    function handleJoinSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById("workerName")?.value.trim() || "";
+      const skill = document.getElementById("workerSkill")?.value || "Plumber";
+      const area = document.getElementById("workerArea")?.value.trim() || "";
+      const rate = parseInt(document.getElementById("workerRate")?.value, 10) || 500;
+
+      const msgEl = document.getElementById("joinStatusMessage");
+      if (msgEl) {
+        msgEl.textContent = `Application submitted for ${name} — ${skill} in ${area} (Base Charge: Rs ${rate}).`;
+      }
+    }
+
+    function checkWorkerJobs() {
+      const workerId = document.getElementById("workerPhoneId")?.value.trim() || "";
+      const msgEl = document.getElementById("portalStatusMessage");
+      if (msgEl) {
+        msgEl.textContent = workerId
+          ? `No pending jobs assigned to "${workerId}" right now.`
+          : "Please enter a Worker ID or Mobile Number first.";
+      }
+    }
+  </script>
+</body>
+</html>
