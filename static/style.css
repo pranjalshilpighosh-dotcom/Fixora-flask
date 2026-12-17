@@ -1,0 +1,365 @@
+{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  background-color: #ffffff;
+  color: #161b26;
+  line-height: 1.5;
+  padding: 16px 14px 48px;
+}
+
+.page-wrapper {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* Top Bar */
+.topbar {
+  background-color: #090f1d;
+  border: 1.5px solid #f59e0b;
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 4px 14px rgba(9, 15, 29, 0.12);
+}
+
+.topbar-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.topbar-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.topbar-brand {
+  font-size: 22px;
+  font-weight: 800;
+  color: #f59e0b;
+  letter-spacing: -0.3px;
+}
+
+.topbar-sub {
+  font-size: 13px;
+  font-weight: 600;
+  color: #e2e8f0;
+  line-height: 1.4;
+}
+
+.badge-247 {
+  font-size: 15px;
+  font-weight: 800;
+  color: #f59e0b;
+  text-align: center;
+  line-height: 1.25;
+  flex-shrink: 0;
+}
+
+/* Hero Banner Card */
+.hero-card {
+  margin-top: 18px;
+  background: linear-gradient(135deg, #0b1c48 0%, #163a8a 58%, #0d2359 100%);
+  border-radius: 16px;
+  padding: 28px 20px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(13, 35, 89, 0.22);
+}
+
+.hero-title {
+  font-size: 38px;
+  font-weight: 800;
+  color: #f59e0b;
+  margin-bottom: 14px;
+  letter-spacing: -0.5px;
+}
+
+.hero-services {
+  font-size: 15px;
+  font-weight: 600;
+  color: #f8fafc;
+  margin-bottom: 10px;
+}
+
+.hero-features {
+  font-size: 14px;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+/* Quick Services */
+.quick-services {
+  margin-top: 24px;
+}
+
+.section-heading {
+  font-size: 17px;
+  font-weight: 700;
+  color: #ea8c06;
+  margin-bottom: 12px;
+}
+
+.service-btn-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.service-btn {
+  width: 100%;
+  background-color: #080e1c;
+  color: #f59e0b;
+  border: 1.5px solid #1e293b;
+  border-radius: 10px;
+  padding: 13px 16px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.service-btn:hover {
+  border-color: #f59e0b;
+  transform: translateY(-1px);
+}
+
+.service-btn.active {
+  background-color: #0d162c;
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2);
+}
+
+.srv-icon {
+  font-size: 17px;
+  line-height: 1;
+}
+
+/* Divider */
+.divider {
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin: 24px 0 20px;
+}
+
+/* Radio Mode Selector */
+.mode-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+  margin-bottom: 24px;
+}
+
+.radio-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 500;
+  color: #1f2937;
+}
+
+.radio-option input[type="radio"] {
+  display: none;
+}
+
+.radio-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #9ca3af;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s ease;
+}
+
+.radio-option.selected .radio-dot {
+  border-color: #e11d48;
+}
+
+.radio-option.selected .radio-dot::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #e11d48;
+}
+
+/* Booking Section */
+.booking-heading {
+  font-size: 28px;
+  font-weight: 800;
+  color: #ea8c06;
+  line-height: 1.2;
+  margin-bottom: 18px;
+}
+
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1f2937;
+}
+
+.field-input {
+  width: 100%;
+  background-color: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 15px;
+  color: #111827;
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.field-input:focus {
+  background-color: #ffffff;
+  border-color: #ea8c06;
+}
+
+.select-input {
+  cursor: pointer;
+}
+
+/* Budget Stepper */
+.stepper-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 6px 8px 6px 14px;
+}
+
+.stepper-value {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 15px;
+  color: #111827;
+  outline: none;
+}
+
+.stepper-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.step-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: #1f2937;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-btn:hover {
+  background-color: #e5e7eb;
+}
+
+/* Checkbox */
+.checkbox-row {
+  margin-top: 2px;
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #1f2937;
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  display: none;
+}
+
+.custom-box {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #9ca3af;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+}
+
+.checkbox-label input[type="checkbox"]:checked + .custom-box {
+  background-color: #e11d48;
+  border-color: #e11d48;
+}
+
+.checkbox-label input[type="checkbox"]:checked + .custom-box::after {
+  content: "✓";
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* Submit Button */
+.submit-btn {
+  margin-top: 6px;
+  width: 100%;
+  background-color: #080e1c;
+  color: #f59e0b;
+  border: none;
+  border-radius: 10px;
+  padding: 13px 16px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.submit-btn:hover {
+  background-color: #111b33;
+}
+
+/* Status Box */
+.status-box {
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0d2359;
+}
