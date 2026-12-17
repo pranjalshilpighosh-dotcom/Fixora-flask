@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fixora — Local Skilled Worker Marketplace</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #F8FAFC;
+      color: #0F172A;
+      padding: 16px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+
+    /* Topbar & Banner */
+    .topbar {
+      background: #0F172A;
+      padding: 16px 22px;
+      border-radius: 12px;
+      color: #FFFFFF;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 18px;
+      border-bottom: 3px solid #F59E0B;
+      margin-bottom: 14px;
+    }
+    .topbar .gold { color: #F59E0B; }
+    .topbar .sub { font-size: 13px; font-weight: 500; color: #CBD5E1; }
+
+    .banner {
+      background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 50%, #0F172A 100%);
+      padding: 28px 20px;
+      border-radius: 18px;
+      color: #FFFFFF;
+      text-align: center;
+      border: 1px solid #F59E0B;
+      margin-bottom: 18px;
+    }
+    .banner h1 { font-size: 40px; margin: 0; color: #F59E0B; letter-spacing: 1.5px; }
+    .banner p { color: #E2E8F0; margin-top: 8px; font-size: 15px; }
+
+    /* Quick Services */
+    .quick-title { font-size: 15px; font-weight: 700; color: #0F172A; margin-bottom: 10px; }
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .srv-btn {
+      background: #0F172A;
+      color: #F59E0B;
+      border: 1.5px solid #1E293B;
+      border-radius: 12px;
+      padding: 12px 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+    .srv-btn:hover, .srv-btn.active {
+      border-color: #F59E0B;
+      background: #1E293B;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);
+    }
+    .srv-btn span.ico { font-size: 20px; }
+
+    hr.sep { border: none; border-top: 1px solid #E2E8F0; margin: 18px 0; }
+
+    /* Live Tracking Box */
+    .livebox {
+      background: linear-gradient(90deg, #ECFDF5, #D1FAE5);
+      padding: 18px;
+      border-radius: 16px;
+      border: 2px solid #10B981;
+      color: #064E3B;
+      margin-bottom: 16px;
+    }
+    .live-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
+    .otpbox {
+      background: #0F172A;
+      color: #F59E0B;
+      padding: 14px;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 8px;
+      margin-top: 8px;
+    }
+
+    /* Navigation Radios */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 20px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .nav-pill.active {
+      border-color: #E11D48;
+      color: #0F172A;
+      background: #FFF1F2;
+    }
+    .dot {
+      width: 14px; height: 14px; border-radius: 50%;
+      border: 2px solid #94A3B8; display: inline-block;
+    }
+    .nav-pill.active .dot {
+      border-color: #E11D48;
+      background: radial-gradient(circle, #E11D48 45%, transparent 50%);
+    }
+
+    /* Tab Panels */
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .section-title { font-size: 22px; font-weight: 800; color: #0F172A; margin-bottom: 14px; }
+
+    /* Filters & Forms */
+    .row-4 { display: grid; grid-template-columns: 2fr 2fr 1.4fr 1.2fr; gap: 12px; margin-bottom: 12px; }
+    .row-3 { display: grid; grid-template-columns: 2fr 2fr 1.6fr; gap: 12px; margin-bottom: 16px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 13px; font-weight: 600; color: #334155; }
+    .field input, .field select {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      font-size: 14px;
+      color: #0F172A;
+    }
+    .check-wrap {
+      display: flex; align-items: center; gap: 8px;
+      padding-top: 22px; font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+
+    /* Worker & Booking Cards */
+    .card {
+      background: #FFFFFF;
+      padding: 20px;
+      border-radius: 18px;
+      border: 1px solid #E2E8F0;
+      border-left: 5px solid #F59E0B;
+      box-shadow: 0 8px 20px rgba(15,23,42,0.06);
+      margin-bottom: 14px;
+    }
+    .card h3 { font-size: 18px; margin-bottom: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .card p { font-size: 14px; color: #334155; margin-bottom: 6px; }
+    .price { color: #059669; font-weight: 800; font-size: 22px; }
+    .breakdown {
+      background: #F8FAFC;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px dashed #CBD5E1;
+      font-size: 13px;
+      color: #334155;
+      margin: 10px 0;
+    }
+    .badge {
+      background: #FEF3C7; color: #92400E; padding: 3px 10px;
+      border-radius: 20px; font-size: 11px; font-weight: 700; border: 1px solid #F59E0B;
+    }
+    .online-pill {
+      background: #DCFCE7; color: #166534; padding: 3px 10px;
+      border-radius: 20px; font-size: 11px; font-weight: 700;
+    }
+    .offline-pill {
+      background: #FEE2E2; color: #991B1B; padding: 3px 10px;
+      border-radius: 20px; font-size: 11px; font-weight: 700;
+    }
+
+    .card-actions {
+      display: grid; grid-template-columns: 1.4fr 1.2fr 1fr 1.5fr; gap: 10px; margin-top: 10px;
+    }
+    .btn {
+      padding: 10px 14px; border-radius: 10px; font-weight: 700; font-size: 14px;
+      cursor: pointer; border: none; transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-primary { background: #0F172A; color: #F59E0B; border: 1px solid #F59E0B; }
+    .btn-outline { background: #FFFFFF; color: #0F172A; border: 1px solid #CBD5E1; }
+    .btn-success { background: #059669; color: #FFFFFF; }
+    .btn-danger { background: #DC2626; color: #FFFFFF; }
+    .info-box {
+      background: #EFF6FF; border: 1px solid #BFDBFE; color: #1E3A8A;
+      padding: 14px 16px; border-radius: 12px; font-size: 14px; font-weight: 500;
+    }
+    .msg-banner {
+      margin: 12px 0; padding: 12px 14px; border-radius: 10px;
+      font-size: 14px; font-weight: 600; display: none;
+    }
+    .msg-banner.show { display: block; }
+    .msg-ok { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
+    .msg-err { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
+
+    .portal-row {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px; background: #FFFFFF;
+      padding: 14px 16px; border-radius: 12px; border: 1px solid #E2E8F0; margin-bottom: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .quick-grid { grid-template-columns: repeat(3, 1fr); }
+      .row-4, .row-3, .row-2, .card-actions, .live-grid { grid-template-columns: 1fr; }
+      .check-wrap { padding-top: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Topbar -->
+    <div class="topbar">
+      <span class="gold">🔧 Fixora</span>
+      <span class="sub">Local Skilled Worker Marketplace • Transparent Pricing • OTP Safety</span>
+      <span class="gold">24/7 Service</span>
+    </div>
+
+    <!-- Banner -->
+    <div class="banner">
+      <h1>Fixora</h1>
+      <p>Home &amp; Local Services — Plumber, Electrician, Mason, Carpenter, Painter &amp; AC Mechanic</p>
+      <p>Verified Skilled Workers • Clear Price Breakdown • Safe Service OTP</p>
+    </div>
+
+    <!-- Quick Services -->
+    <div class="quick-title">Quick Services <em>(click to filter)</em></div>
+    <div class="quick-grid" id="quickServices">
+      <button type="button" class="srv-btn active" onclick="quickFilter('Plumber', this)"><span class="ico">🔧</span>Plumber</button>
+      <button type="button" class="srv-btn" onclick="quickFilter('Electrician', this)"><span class="ico">⚡</span>Electrician</button>
+      <button type="button" class="srv-btn" onclick="quickFilter('Mason', this)"><span class="ico">🧱</span>Mason</button>
+      <button type="button" class="srv-btn" onclick="quickFilter('Carpenter', this)"><span class="ico">🪑</span>Carpenter</button>
+      <button type="button" class="srv-btn" onclick="quickFilter('Painter', this)"><span class="ico">🎨</span>Painter</button>
+      <button type="button" class="srv-btn" onclick="quickFilter('AC Mechanic', this)"><span class="ico">❄️</span>AC Mechanic</button>
+    </div>
+
+    <hr class="sep" />
+
+    <!-- Global Toast Message -->
+    <div id="globalMsg" class="msg-banner"></div>
+
+    <!-- Live Service Tracking Box -->
+    <div id="trackingContainer" style="display:none;"></div>
+
+    <!-- Navigation Tabs -->
+    <div class="nav-bar">
+      <div class="nav-pill active" id="nav-book" onclick="switchTab('book')"><span class="dot"></span>Book Worker</div>
+      <div class="nav-pill" id="nav-join" onclick="switchTab('join')"><span class="dot"></span>Join as Worker</div>
+      <div class="nav-pill" id="nav-portal" onclick="switchTab('portal')"><span class="dot"></span>Worker Portal</div>
+      <div class="nav-pill" id="nav-bookings" onclick="switchTab('bookings')"><span class="dot"></span>My Bookings</div>
+    </div>
+
+    <!-- TAB 1: BOOK WORKER -->
+    <div id="tab-book" class="tab-panel active">
+      <div class="section-title">Available Skilled Workers Near You</div>
+
+      <div class="row-4">
+        <div class="field">
+          <label>Select Service</label>
+          <select id="filterService" onchange="onServiceDropdownChange()">
+            <option value="Plumber">Plumber</option>
+            <option value="Electrician">Electrician</option>
+            <option value="Mason">Mason</option>
+            <option value="Carpenter">Carpenter</option>
+            <option value="Painter">Painter</option>
+            <option value="AC Mechanic">AC Mechanic</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Filter by Area (optional)</label>
+          <input type="text" id="filterArea" placeholder="e.g., Salt Lake, Howrah..." oninput="renderWorkers()" />
+        </div>
+        <div class="field">
+          <label>Max Total Budget (Rs)</label>
+          <input type="number" id="filterBudget" value="1500" min="50" step="50" oninput="renderWorkers()" />
+        </div>
+        <label class="check-wrap">
+          <input type="checkbox" id="ignoreBudget" onchange="renderWorkers()" /> Any Budget
+        </label>
+      </div>
+
+      <div class="row-3">
+        <div class="field">
+          <label>Your Name *</label>
+          <input type="text" id="custName" placeholder="Enter your name" />
+        </div>
+        <div class="field">
+          <label>Your Address *</label>
+          <input type="text" id="custAddr" placeholder="House/Flat no., Street, Area" />
+        </div>
+        <label class="check-wrap">
+          <input type="checkbox" id="urgentJob" onchange="renderWorkers()" /> Urgent / Same-Hour (+Rs 100)
+        </label>
+      </div>
+
+      <div id="workersList"></div>
+    </div>
+
+    <!-- TAB 2: JOIN AS WORKER -->
+    <div id="tab-join" class="tab-panel">
+      <div class="section-title">Register as a Skilled Worker on Fixora</div>
+      <div class="card">
+        <div class="row-2">
+          <div class="field">
+            <label>Full Name *</label>
+            <input type="text" id="wName" placeholder="Enter worker full name" />
+          </div>
+          <div class="field">
+            <label>Phone Number *</label>
+            <input type="text" id="wPhone" placeholder="Enter mobile number" />
+          </div>
+          <div class="field">
+            <label>Profession / Trade</label>
+            <select id="wWork">
+              <option value="Plumber">Plumber</option>
+              <option value="Electrician">Electrician</option>
+              <option value="Mason">Mason</option>
+              <option value="Carpenter">Carpenter</option>
+              <option value="Painter">Painter</option>
+              <option value="AC Mechanic">AC Mechanic</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Base Service Charge (Rs)</label>
+            <input type="number" id="wPrice" value="400" min="50" step="50" oninput="updateEstCaption()" />
+          </div>
+          <div class="field">
+            <label>Work Area / Locality *</label>
+            <input type="text" id="wArea" placeholder="e.g., Madhyamgram, Salt Lake" />
+          </div>
+          <div class="field">
+            <label>Inspection / Visit Charge (Rs)</label>
+            <input type="number" id="wVisit" value="50" min="0" step="10" oninput="updateEstCaption()" />
+          </div>
+          <div class="field">
+            <label>How Do You Commute?</label>
+            <select id="wVehicle">
+              <option value="Bike">Bike</option>
+              <option value="Cycle">Cycle</option>
+              <option value="On Foot">On Foot</option>
+              <option value="Auto">Auto</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Work Experience (e.g., 5 years)</label>
+            <input type="text" id="wExp" placeholder="e.g., 5 years" />
+          </div>
+        </div>
+        <p id="estCaption" style="font-size:13px; color:#475569; margin: 10px 0;">
+          Estimated starting charge shown to customers: <strong>Rs 450</strong>
+        </p>
+        <button type="button" class="btn btn-primary" style="width:100%;" onclick="registerWorker()">Register Worker</button>
+      </div>
+    </div>
+
+    <!-- TAB 3: WORKER PORTAL -->
+    <div id="tab-portal" class="tab-panel">
+      <div class="section-title">Worker Duty Status (Available / Off Duty)</div>
+      <div id="portalList"></div>
+    </div>
+
+    <!-- TAB 4: MY BOOKINGS -->
+    <div id="tab-bookings" class="tab-panel">
+      <div class="section-title">Service Booking History</div>
+      <div id="bookingsList"></div>
+    </div>
+  </div>
+
+  <script>
+    let allWorkers = [];
+    let allBookings = [];
+    let activeTracking = null;
+
+    function showMsg(text, isError = false) {
+      const el = document.getElementById("globalMsg");
+      el.textContent = text;
+      el.className = "msg-banner show " + (isError ? "msg-err" : "msg-ok");
+      setTimeout(() => el.classList.remove("show"), 5000);
+    }
+
+    function switchTab(tab) {
+      ["book", "join", "portal", "bookings"].forEach((t) => {
+        document.getElementById("tab-" + t).classList.toggle("active", t === tab);
+        document.getElementById("nav-" + t).classList.toggle("active", t === tab);
+      });
+      if (tab === "portal") renderPortal();
+      if (tab === "bookings") loadBookings();
+    }
+
+    function quickFilter(srv, btnEl) {
+      document.querySelectorAll(".srv-btn").forEach((b) => b.classList.remove("active"));
+      btnEl.classList.add("active");
+      document.getElementById("filterService").value = srv;
+      document.getElementById("wWork").value = srv;
+      switchTab("book");
+      renderWorkers();
+    }
+
+    function onServiceDropdownChange() {
+      const srv = document.getElementById("filterService").value;
+      document.querySelectorAll(".srv-btn").forEach((b) => {
+        b.classList.toggle("active", b.textContent.includes(srv));
+      });
+      renderWorkers();
+    }
+
+    function updateEstCaption() {
+      const p = parseInt(document.getElementById("wPrice").value || 0, 10);
+      const v = parseInt(document.getElementById("wVisit").value || 0, 10);
+      document.getElementById("estCaption").innerHTML =
+        `Estimated starting charge shown to customers: <strong>Rs ${p + v}</strong>`;
+    }
+
+    async function loadWorkers() {
+      const res = await fetch("/api/workers");
+      allWorkers = await res.json();
+      renderWorkers();
+      renderPortal();
+    }
+
+    async function loadBookings() {
+      const res = await fetch("/api/bookings");
+      allBookings = await res.json();
+      renderBookings();
+    }
+
+    function renderWorkers() {
+      const container = document.getElementById("workersList");
+      const srv = document.getElementById("filterService").value;
+      const area = document.getElementById("filterArea").value.trim().toLowerCase();
+      const maxPrice = parseInt(document.getElementById("filterBudget").value || 1500, 10);
+      const ignoreBudget = document.getElementById("ignoreBudget").checked;
+      const urgentFee = document.getElementById("urgentJob").checked ? 100 : 0;
+
+      if (allWorkers.length === 0) {
+        container.innerHTML = `<div class="info-box">No workers are registered yet. Go to <strong>Join as Worker</strong> to add real workers.</div>`;
+        return;
+      }
+
+      const matched = allWorkers
+        .filter((w) => w.is_online === 1)
+        .map((w) => ({ ...w, emergency_fee: urgentFee, total_price: w.price + w.inspection_fee + urgentFee }))
+        .filter((w) =>
+          w.work === srv &&
+          (!area || w.area.toLowerCase().includes(area)) &&
+          (ignoreBudget || w.total_price <= maxPrice)
+        );
+
+      if (matched.length === 0) {
+        container.innerHTML = `<div class="info-box">No online <strong>${srv}</strong> matches your current filter. Try ticking <strong>Any Budget</strong>, clearing the area filter, or checking <strong>Worker Portal</strong> to set workers Online.</div>`;
+        return;
+      }
+
+      container.innerHTML = matched.map((w) => `
+        <div class="card">
+          <h3>👷 ${w.name} <span class="badge">★ SKILLED WORKER</span> <span class="online-pill">● AVAILABLE</span></h3>
+          <p>⭐ ${w.rating} (${w.jobs} jobs completed) | ${w.exp} | Commute: ${w.vehicle}</p>
+          <p><strong>${w.work}</strong> | Area: ${w.area} | Phone: ${w.phone}</p>
+          <div class="breakdown">
+            <strong>Service Estimate:</strong> Base Charge Rs ${w.price} + Inspection/Visit Rs ${w.inspection_fee}${w.emergency_fee > 0 ? ` + Urgent Fee Rs ${w.emergency_fee}` : ""}
+          </div>
+          <p><span class="price">Total: Rs ${w.total_price}</span></p>
+          <p style="color:#059669; font-size:13px;">✅ Ready for Visit • ✅ OTP Verified Work</p>
+          <div class="card-actions">
+            <button type="button" class="btn btn-primary" onclick="bookWorker(${w.id})">Book Worker</button>
+            <button type="button" class="btn btn-outline" onclick="previewTrack(${w.id})">Visit Status</button>
+            <button type="button" class="btn btn-outline" onclick="showMsg('📞 Call ${w.name} at ${w.phone}')">Call</button>
+            <select id="pay_${w.id}" style="padding:10px; border-radius:10px; border:1px solid #CBD5E1;">
+              <option value="Cash">Cash</option>
+              <option value="UPI">UPI</option>
+              <option value="Card">Card</option>
+            </select>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function registerWorker() {
+      const payload = {
+        name: document.getElementById("wName").value,
+        phone: document.getElementById("wPhone").value,
+        work: document.getElementById("wWork").value,
+        area: document.getElementById("wArea").value,
+        price: parseInt(document.getElementById("wPrice").value || 400, 10),
+        inspection_fee: parseInt(document.getElementById("wVisit").value || 50, 10),
+        vehicle: document.getElementById("wVehicle").value,
+        exp: document.getElementById("wExp").value,
+      };
+      const res = await fetch("/api/workers", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) { showMsg(data.error, true); return; }
+
+      showMsg(data.message);
+      document.getElementById("wName").value = "";
+      document.getElementById("wPhone").value = "";
+      document.getElementById("wArea").value = "";
+      document.getElementById("wExp").value = "";
+      document.getElementById("filterService").value = payload.work;
+      await loadWorkers();
+      switchTab("book");
+    }
+
+    function renderPortal() {
+      const container = document.getElementById("portalList");
+      if (allWorkers.length === 0) {
+        container.innerHTML = `<div class="info-box">No workers registered yet. Add workers in <strong>Join as Worker</strong>.</div>`;
+        return;
+      }
+      container.innerHTML = allWorkers.map((w) => `
+        <div class="portal-row">
+          <div>
+            👷 <strong>${w.name}</strong>
+            <span class="${w.is_online ? "online-pill" : "offline-pill"}">${w.is_online ? "● AVAILABLE" : "● OFF DUTY"}</span>
+            <div style="font-size:13px; color:#475569; margin-top:4px;">
+              ${w.work} | Area: ${w.area} | Base: Rs ${w.price} (+Rs ${w.inspection_fee} visit) | ⭐ ${w.rating} (${w.jobs} jobs)
+            </div>
+          </div>
+          <button type="button" class="btn ${w.is_online ? "btn-danger" : "btn-success"}" onclick="toggleWorker(${w.id}, ${w.is_online ? 0 : 1})">
+            ${w.is_online ? "Set Off Duty" : "Set On Duty"}
+          </button>
+        </div>
+      `).join("");
+    }
+
+    async function toggleWorker(id, newStatus) {
+      await fetch(`/api/workers/${id}/toggle`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ is_online: Boolean(newStatus) }),
+      });
+      await loadWorkers();
+    }
+
+    async function bookWorker(workerId) {
+      const custName = document.getElementById("custName").value.trim();
+      const custAddr = document.getElementById("custAddr").value.trim();
+      const urgent = document.getElementById("urgentJob").checked;
+      const payment = document.getElementById("pay_" + workerId)?.value || "Cash";
+
+      const res = await fetch("/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ worker_id: workerId, customer_name: custName, address: custAddr, payment, urgent }),
+      });
+      const data = await res.json();
+      if (!res.ok) { showMsg(data.error, true); return; }
+
+      activeTracking = { ...data.worker, total_price: data.total_price, otp: data.otp, booking_id: data.booking_id };
+      renderTracking();
+      showMsg(data.message);
+      await loadBookings();
+    }
+
+    function previewTrack(workerId) {
+      const w = allWorkers.find((x) => x.id === workerId);
+      if (!w) return;
+      const urgentFee = document.getElementById("urgentJob").checked ? 100 : 0;
+      activeTracking = { ...w, total_price: w.price + w.inspection_fee + urgentFee, otp: Math.floor(1000 + Math.random() * 9000), booking_id: null };
+      renderTracking();
+    }
+
+    function renderTracking() {
+      const box = document.getElementById("trackingContainer");
+      if (!activeTracking) { box.style.display = "none"; return; }
+      const t = activeTracking;
+      box.style.display = "block";
+      box.innerHTML = `
+        <div class="livebox">
+          <h3>👷 ${t.name} (${t.work}) is Assigned &amp; On The Way!</h3>
+          <p style="margin-top:6px;"><strong>Total Charge:</strong> Rs ${t.total_price} | <strong>Phone:</strong> ${t.phone} | <strong>Area:</strong> ${t.area}</p>
+          <p style="margin-top:4px;">🛠️ Booking Confirmed ➡️ Technician Assigned ➡️ Heading to Your Address ➡️ Start Work with OTP</p>
+          <div class="live-grid">
+            <div>
+              <strong>Share this Service OTP when the worker arrives:</strong>
+              <div class="otpbox">${t.otp}</div>
+            </div>
+            <div>
+              <strong>Complete or Cancel Service Visit:</strong>
+              <div style="margin:8px 0;">
+                <label style="font-size:13px;">Rate worker (1 to 5): </label>
+                <input type="number" id="liveRating" min="1" max="5" step="0.5" value="5" style="width:70px; padding:4px 8px; border-radius:6px; border:1px solid #94A3B8;" />
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn btn-success" style="flex:1;" onclick="completeActive()">✅ Work Completed</button>
+                <button type="button" class="btn btn-danger" style="flex:1;" onclick="cancelActive()">❌ Cancel</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function completeActive() {
+      if (activeTracking?.booking_id) {
+        const rating = parseFloat(document.getElementById("liveRating").value || 5);
+        await fetch(`/api/bookings/${activeTracking.booking_id}/complete`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ rating }),
+        });
+      }
+      activeTracking = null;
+      renderTracking();
+      showMsg("Work completed and rating saved!");
+      await loadWorkers();
+      await loadBookings();
+    }
+
+    async function cancelActive() {
+      if (activeTracking?.booking_id) {
+        await fetch(`/api/bookings/${activeTracking.booking_id}/cancel`, { method: "POST" });
+      }
+      activeTracking = null;
+      renderTracking();
+      showMsg("Booking cancelled.");
+      await loadBookings();
+    }
+
+    function renderBookings() {
+      const container = document.getElementById("bookingsList");
+      if (allBookings.length === 0) {
+        container.innerHTML = `<div class="info-box">No service bookings yet.</div>`;
+        return;
+      }
+      container.innerHTML = allBookings.map((b) => {
+        const emoji = b.status === "Booked" ? "🛠️" : b.status === "Completed" ? "✅" : "⚠️";
+        const ratingStr = b.rating !== null ? ` | Rated: ⭐ ${b.rating}` : "";
+        return `
+          <div class="card">
+            <strong>${emoji} ${b.worker_name}</strong> (${b.work}) — <span style="color:#059669; font-weight:700;">Total Rs ${b.total_price}</span>
+            <p style="font-size:13px; margin-top:4px;">Breakdown: Base Rs ${b.base_price} + Visit Rs ${b.inspection_fee} + Urgent Rs ${b.emergency_fee}</p>
+            <p style="font-size:13px;">Customer: ${b.customer_name} (${b.address}) | Payment: ${b.payment} | OTP: <strong>${b.otp}</strong> | Status: <strong>${b.status}</strong>${ratingStr}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    loadWorkers();
+    loadBookings();
+  </script>
+</body>
+</html>
