@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fixora — Local Skilled Worker Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Mobile Touch Highlight Off + Clean Reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent !important;
+      -webkit-touch-callout: none !important;
+    }
+
+    html, body {
+      background: #070B14;
+      color: #F8FAFC;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    button, a, label, .srv-btn, .nav-pill, .btn, .trade-tile, .why-card, .trust-card {
+      -webkit-tap-highlight-color: transparent !important;
+      -webkit-user-select: none !important;
+      user-select: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+    }
+
+    button:focus, button:active, button:focus-visible,
+    .srv-btn:focus, .srv-btn:active,
+    .btn:focus, .btn:active,
+    .nav-pill:focus, .nav-pill:active,
+    .trade-tile:focus, .trade-tile:active {
+      outline: none !important;
+      box-shadow: none !important;
+    }
+
+    .wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 16px 16px 24px;
+    }
+
+    /* Header Navbar */
+    .navbar {
+      position: sticky;
+      top: 10px;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 18px;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 20px;
+      color: #F59E0B;
+      letter-spacing: 0.4px;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      color: #0F172A;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .nav-right-pill {
+      background: rgba(5, 150, 105, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6EE7B7;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.18), transparent 48%),
+                  radial-gradient(circle at bottom left, rgba(37, 99, 235, 0.22), transparent 52%),
+                  linear-gradient(160deg, #0F172A 0%, #111827 65%, #090D16 100%);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      border-radius: 26px;
+      padding: 36px 24px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .hero-pill {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #FBBF24;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: 38px;
+      line-height: 1.18;
+      font-weight: 800;
+      color: #FFFFFF;
+      max-width: 780px;
+      margin: 0 auto 12px;
+    }
+    .hero h1 span {
+      color: #F59E0B;
+    }
+    .hero-sub {
+      color: #CBD5E1;
+      font-size: 15px;
+      max-width: 680px;
+      margin: 0 auto 20px;
+      line-height: 1.6;
+    }
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .hero-tag {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #E2E8F0;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 10px;
+    }
+    .hero-cta-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Section Headings */
+    .sec-head {
+      text-align: center;
+      margin: 28px 0 16px;
+    }
+    .sec-badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #F59E0B;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .sec-head h2 {
+      font-size: 26px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+    .sec-head p {
+      color: #94A3B8;
+      font-size: 14px;
+      margin-top: 6px;
+    }
+
+    /* Quick Service Grid */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .srv-btn {
+      background: #111827;
+      color: #F8FAFC;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 16px;
+      padding: 14px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .srv-btn:hover, .srv-btn.active {
+      border-color: #F59E0B !important;
+      background: rgba(245, 158, 11, 0.12) !important;
+      color: #FBBF24 !important;
+      transform: translateY(-2px);
+    }
+    .srv-btn .ico { font-size: 22px; }
+
+    /* Workspace Panel (Book / Join / Portal / Bookings) */
+    .workspace-shell {
+      background: #0F172A;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 24px;
+      padding: 22px 18px;
+      margin-bottom: 26px;
+    }
+    .tab-switcher {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .nav-pill {
+      background: #111827;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      color: #CBD5E1;
+      border-radius: 14px;
+      padding: 11px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .nav-pill.active {
+      background: linear-gradient(135deg, #F59E0B, #D97706) !important;
+      color: #0F172A !important;
+      border-color: #FBBF24 !important;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .panel-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 14px;
+    }
+
+    /* Form Controls */
+    .row-4 { display: grid; grid-template-columns: 2fr 2fr 1.4fr 1.2fr; gap: 12px; margin-bottom: 12px; }
+    .row-3 { display: grid; grid-template-columns: 2fr 2fr 1.6fr; gap: 12px; margin-bottom: 16px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 12px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 12px; font-weight: 700; color: #CBD5E1; }
+    .field input, .field select {
+      background: #111827;
+      color: #FFFFFF;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 14px;
+    }
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: #F59E0B;
+    }
+    .check-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 22px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #E2E8F0;
+      cursor: pointer;
+    }
+
+    /* Worker & Booking Cards */
+    .worker-card {
+      background: #111827;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-left: 4px solid #F59E0B;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .worker-card h3 {
+      font-size: 18px;
+      color: #FFFFFF;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .worker-card p {
+      font-size: 14px;
+      color: #CBD5E1;
+      margin-bottom: 6px;
+    }
+    .price-tag {
+      color: #34D399;
+      font-size: 22px;
+      font-weight: 800;
+    }
+    .calc-box {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px dashed rgba(148, 163, 184, 0.35);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: #E2E8F0;
+      margin: 10px 0;
+    }
+    .badge-gold {
+      background: rgba(245, 158, 11, 0.16);
+      color: #FBBF24;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .pill-on {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6EE7B7;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .pill-off {
+      background: rgba(239, 68, 68, 0.18);
+      color: #FCA5A5;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .card-btns {
+      display: grid;
+      grid-template-columns: 1.4fr 1.2fr 1fr 1.4fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-gold {
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      color: #0F172A;
+    }
+    .btn-dark {
+      background: #1E293B;
+      color: #F8FAFC;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+    .btn-green { background: #059669; color: #FFFFFF; }
+    .btn-red { background: #DC2626; color: #FFFFFF; }
+
+    .notice-box {
+      background: rgba(37, 99, 235, 0.14);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #DBEAFE;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 14px;
+    }
+    .toast {
+      margin-bottom: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      display: none;
+    }
+    .toast.show { display: block; }
+    .toast.ok { background: rgba(16, 185, 129, 0.18); color: #A7F3D0; border: 1px solid #10B981; }
+    .toast.err { background: rgba(239, 68, 68, 0.2); color: #FECACA; border: 1px solid #EF4444; }
+
+    /* Live OTP Tracker */
+    .tracker-card {
+      background: linear-gradient(135deg, rgba(5, 150, 105, 0.22), rgba(15, 23, 42, 0.95));
+      border: 1.5px solid #10B981;
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .tracker-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .otp-code {
+      background: #070B14;
+      border: 1px solid #F59E0B;
+      color: #F59E0B;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 8px;
+      text-align: center;
+      padding: 14px;
+      border-radius: 14px;
+      margin-top: 8px;
+    }
+
+    .portal-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: #111827;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    /* Why Choose Fixora Grid */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .why-card {
+      background: #111827;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 18px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+    .why-ico { font-size: 28px; margin-bottom: 10px; }
+    .why-card h3 { font-size: 15px; font-weight: 800; color: #FFFFFF; margin-bottom: 6px; }
+    .why-card p { font-size: 12px; color: #94A3B8; line-height: 1.5; }
+
+    /* Trade Showcase Grid */
+    .trades-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .trade-tile {
+      background: linear-gradient(160deg, #111827, #0F172A);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 18px;
+      padding: 18px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .trade-tile:hover {
+      border-color: #F59E0B;
+      transform: translateY(-2px);
+    }
+    .trade-tile .top-line { font-size: 12px; color: #F59E0B; font-weight: 700; margin-bottom: 6px; }
+    .trade-tile h3 { font-size: 18px; color: #FFFFFF; margin-bottom: 6px; }
+    .trade-tile p { font-size: 13px; color: #94A3B8; margin-bottom: 12px; }
+    .trade-chip {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.14);
+      color: #FBBF24;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* Trust Banner */
+    .trust-strip {
+      background: #111827;
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .trust-pill {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6EE7B7;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 16px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .trust-strip h3 { font-size: 20px; color: #FFFFFF; margin-bottom: 6px; }
+    .trust-strip p { font-size: 13px; color: #94A3B8; }
+
+    /* Generous Gap + Royal Calligraphy Thank You + Letter Sign-off */
+    .space-before-footer { height: 110px; }
+    .footer-box {
+      border-top: 1px solid rgba(148, 163, 184, 0.22);
+      padding: 32px 20px 36px;
+    }
+    .thank-you-calligraphy {
+      font-family: "Great Vibes", cursive;
+      font-size: 48px;
+      color: #F59E0B;
+      text-align: center;
+      line-height: 1.2;
+      text-shadow: 0 4px 18px rgba(245, 158, 11, 0.25);
+    }
+    .thank-you-calligraphy::after {
+      content: "";
+      display: block;
+      width: 130px;
+      height: 2px;
+      margin: 8px auto 0;
+      background: linear-gradient(90deg, transparent, #F59E0B, transparent);
+    }
+    .signoff-right-wrap {
+      margin-top: 34px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .signoff-card {
+      text-align: left;
+      padding-right: 10px;
+    }
+    .signoff-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #94A3B8;
+      letter-spacing: 0.4px;
+    }
+    .signoff-name-row {
+      margin-top: 4px;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .signoff-dash {
+      font-size: 16px;
+      font-weight: 700;
+      color: #F8FAFC;
+    }
+    .signoff-calligraphy {
+      font-family: "Great Vibes", cursive;
+      font-size: 28px;
+      color: #FBBF24;
+      line-height: 1.1;
+    }
+
+    @media (max-width: 900px) {
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .trades-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .hero h1 { font-size: 30px; }
+      .quick-grid { grid-template-columns: repeat(3, 1fr); }
+      .tab-switcher { grid-template-columns: repeat(2, 1fr); }
+      .row-4, .row-3, .row-2, .card-btns, .tracker-grid, .trades-grid { grid-template-columns: 1fr; }
+      .check-inline { padding-top: 4px; }
+      .thank-you-calligraphy { font-size: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Top Navbar -->
+    <header class="navbar">
+      <div class="brand-mark">
+        <span>🔧 Fixora</span>
+        <span class="brand-badge">Skilled Hub</span>
+      </div>
+      <div class="nav-right-pill">● 24/7 OTP Safe</div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div class="hero-pill">Local Skilled Worker Marketplace</div>
+      <h1>Trusted <span>Home &amp; Local</span> Services On Demand</h1>
+      <p class="hero-sub">
+        Connect directly with nearby Plumbers, Electricians, Masons, Carpenters, Painters, and AC Mechanics with transparent charge breakdowns and live service OTP safety.
+      </p>
+      <div class="hero-tags">
+        <span class="hero-tag">Clear Price Breakdown</span>
+        <span class="hero-tag">Live OTP Tracking</span>
+        <span class="hero-tag">Worker Duty Control</span>
+        <span class="hero-tag">Instant Booking History</span>
+      </div>
+      <div class="hero-cta-row">
+        <button type="button" class="btn btn-gold" onclick="jumpToWorkspace('book')">Book a Worker Now</button>
+        <button type="button" class="btn btn-dark" onclick="jumpToWorkspace('join')">Join as Worker</button>
+      </div>
+    </section>
+
+    <!-- Quick Services -->
+    <div class="sec-head" style="margin-top: 10px;">
+      <div class="sec-badge">Instant Category Filter</div>
+      <h2>Choose Your Service</h2>
+      <p>Tap any trade below to filter online workers instantly</p>
+    </div>
+
+    <div class="quick-grid" id="quickSrvGrid">
+      <button type="button" class="srv-btn active" onclick="selectService('Plumber', this)"><span class="ico">🔧</span>Plumber</button>
+      <button type="button" class="srv-btn" onclick="selectService('Electrician', this)"><span class="ico">⚡</span>Electrician</button>
+      <button type="button" class="srv-btn" onclick="selectService('Mason', this)"><span class="ico">🧱</span>Mason</button>
+      <button type="button" class="srv-btn" onclick="selectService('Carpenter', this)"><span class="ico">🪑</span>Carpenter</button>
+      <button type="button" class="srv-btn" onclick="selectService('Painter', this)"><span class="ico">🎨</span>Painter</button>
+      <button type="button" class="srv-btn" onclick="selectService('AC Mechanic', this)"><span class="ico">❄️</span>AC Mechanic</button>
+    </div>
+
+    <!-- Main Interactive App Workspace -->
+    <section class="workspace-shell" id="workspaceSection">
+      <div id="globalToast" class="toast"></div>
+      <div id="trackerBox" style="display:none;"></div>
+
+      <div class="tab-switcher">
+        <button type="button" class="nav-pill active" id="tabBtn-book" onclick="switchTab('book')">Book Worker</button>
+        <button type="button" class="nav-pill" id="tabBtn-join" onclick="switchTab('join')">Join as Worker</button>
+        <button type="button" class="nav-pill" id="tabBtn-portal" onclick="switchTab('portal')">Worker Portal</button>
+        <button type="button" class="nav-pill" id="tabBtn-bookings" onclick="switchTab('bookings')">My Bookings</button>
+      </div>
+
+      <!-- TAB 1: BOOK WORKER -->
+      <div id="panel-book" class="tab-panel active">
+        <div class="panel-title">Available Skilled Workers Near You</div>
+
+        <div class="row-4">
+          <div class="field">
+            <label>Select Service</label>
+            <select id="filterWork" onchange="syncServiceDropdown()">
+              <option value="Plumber">Plumber</option>
+              <option value="Electrician">Electrician</option>
+              <option value="Mason">Mason</option>
+              <option value="Carpenter">Carpenter</option>
+              <option value="Painter">Painter</option>
+              <option value="AC Mechanic">AC Mechanic</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Filter by Area (optional)</label>
+            <input type="text" id="filterArea" placeholder="e.g., Madhyamgram, Salt Lake..." oninput="renderWorkers()" />
+          </div>
+          <div class="field">
+            <label>Max Total Budget (Rs)</label>
+            <input type="number" id="filterBudget" value="1500" min="50" step="50" oninput="renderWorkers()" />
+          </div>
+          <label class="check-inline">
+            <input type="checkbox" id="anyBudget" onchange="renderWorkers()" /> Any Budget
+          </label>
+        </div>
+
+        <div class="row-3">
+          <div class="field">
+            <label>Your Name *</label>
+            <input type="text" id="custName" placeholder="Enter your full name" />
+          </div>
+          <div class="field">
+            <label>Your Address *</label>
+            <input type="text" id="custAddress" placeholder="House/Flat, Street, Area" />
+          </div>
+          <label class="check-inline">
+            <input type="checkbox" id="urgentFlag" onchange="renderWorkers()" /> Urgent / Same-Hour (+Rs 100)
+          </label>
+        </div>
+
+        <div id="workersContainer"></div>
+      </div>
+
+      <!-- TAB 2: JOIN AS WORKER -->
+      <div id="panel-join" class="tab-panel">
+        <div class="panel-title">Register as a Skilled Worker on Fixora</div>
+        <div class="worker-card">
+          <div class="row-2">
+            <div class="field">
+              <label>Full Name *</label>
+              <input type="text" id="regName" placeholder="Enter worker name" />
+            </div>
+            <div class="field">
+              <label>Phone Number *</label>
+              <input type="text" id="regPhone" placeholder="Enter phone number" />
+            </div>
+            <div class="field">
+              <label>Profession / Trade</label>
+              <select id="regWork">
+                <option value="Plumber">Plumber</option>
+                <option value="Electrician">Electrician</option>
+                <option value="Mason">Mason</option>
+                <option value="Carpenter">Carpenter</option>
+                <option value="Painter">Painter</option>
+                <option value="AC Mechanic">AC Mechanic</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Base Service Charge (Rs)</label>
+              <input type="number" id="regPrice" value="400" min="50" step="50" oninput="refreshStartPrice()" />
+            </div>
+            <div class="field">
+              <label>Work Area / Locality *</label>
+              <input type="text" id="regArea" placeholder="e.g., Madhyamgram, Barasat" />
+            </div>
+            <div class="field">
+              <label>Inspection / Visit Charge (Rs)</label>
+              <input type="number" id="regVisit" value="50" min="0" step="10" oninput="refreshStartPrice()" />
+            </div>
+            <div class="field">
+              <label>How Do You Commute?</label>
+              <select id="regVehicle">
+                <option value="Bike">Bike</option>
+                <option value="Cycle">Cycle</option>
+                <option value="On Foot">On Foot</option>
+                <option value="Auto">Auto</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Work Experience (e.g., 5 years)</label>
+              <input type="text" id="regExp" placeholder="e.g., 5 years" />
+            </div>
+          </div>
+          <p id="startChargeText" style="font-size:13px; color:#CBD5E1; margin: 10px 0;">
+            Estimated starting charge shown to customers: <strong style="color:#FBBF24;">Rs 450</strong>
+          </p>
+          <button type="button" class="btn btn-gold" style="width:100%;" onclick="submitWorker()">Register Worker</button>
+        </div>
+      </div>
+
+      <!-- TAB 3: WORKER PORTAL -->
+      <div id="panel-portal" class="tab-panel">
+        <div class="panel-title">Worker Duty Status (Available / Off Duty)</div>
+        <div id="portalContainer"></div>
+      </div>
+
+      <!-- TAB 4: MY BOOKINGS -->
+      <div id="panel-bookings" class="tab-panel">
+        <div class="panel-title">Service Booking History</div>
+        <div id="bookingsContainer"></div>
+      </div>
+    </section>
+
+    <!-- Why Fixora Section -->
+    <div class="sec-head">
+      <div class="sec-badge">Why Choose Fixora</div>
+      <h2>Built for Clarity, Speed &amp; Trust</h2>
+      <p>Every booking includes upfront cost calculation and OTP arrival verification</p>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-ico">💰</div>
+        <h3>Transparent Pricing</h3>
+        <p>Base fee, visit charge, and urgent add-on shown clearly before you book.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-ico">🔐</div>
+        <h3>Safe Service OTP</h3>
+        <p>4-digit arrival OTP helps verify your assigned technician at your doorstep.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-ico">⚡</div>
+        <h3>Live Duty Control</h3>
+        <p>Workers can switch between Available and Off Duty anytime from Worker Portal.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-ico">⭐</div>
+        <h3>Verified Ratings</h3>
+        <p>Job count and customer ratings update automatically after work completion.</p>
+      </div>
+    </div>
+
+    <!-- Core Trades Showcase -->
+    <div class="sec-head">
+      <div class="sec-badge">Core Trades</div>
+      <h2>Six Essential Local Services</h2>
+      <p>Click any card to jump directly into that service category</p>
+    </div>
+
+    <div class="trades-grid">
+      <div class="trade-tile" onclick="quickJumpTrade('Plumber')">
+        <div class="top-line">PIPE &amp; SANITARY</div>
+        <h3>🔧 Plumber</h3>
+        <p>Leak repairs, tap fittings, bathroom fixtures, and water line checks.</p>
+        <span class="trade-chip">Find Plumbers →</span>
+      </div>
+      <div class="trade-tile" onclick="quickJumpTrade('Electrician')">
+        <div class="top-line">WIRING &amp; SWITCHGEAR</div>
+        <h3>⚡ Electrician</h3>
+        <p>Switchboards, MCBs, light/fan installation, and fault troubleshooting.</p>
+        <span class="trade-chip">Find Electricians →</span>
+      </div>
+      <div class="trade-tile" onclick="quickJumpTrade('Mason')">
+        <div class="top-line">BRICK &amp; PLASTER</div>
+        <h3>🧱 Mason</h3>
+        <p>Wall patching, tile alignment, masonry repairs, and structural touch-ups.</p>
+        <span class="trade-chip">Find Masons →</span>
+      </div>
+      <div class="trade-tile" onclick="quickJumpTrade('Carpenter')">
+        <div class="top-line">WOODWORK &amp; FITTINGS</div>
+        <h3>🪑 Carpenter</h3>
+        <p>Door hinges, cabinet alignment, shelves, and furniture repair.</p>
+        <span class="trade-chip">Find Carpenters →</span>
+      </div>
+      <div class="trade-tile" onclick="quickJumpTrade('Painter')">
+        <div class="top-line">WALLS &amp; FINISH</div>
+        <h3>🎨 Painter</h3>
+        <p>Interior touch-ups, damp patch prep, putty finish, and fresh coats.</p>
+        <span class="trade-chip">Find Painters →</span>
+      </div>
+      <div class="trade-tile" onclick="quickJumpTrade('AC Mechanic')">
+        <div class="top-line">COOLING &amp; SERVICING</div>
+        <h3>❄️ AC Mechanic</h3>
+        <p>Split &amp; window AC servicing, cooling checks, and seasonal maintenance.</p>
+        <span class="trade-chip">Find AC Mechanics →</span>
+      </div>
+    </div>
+
+    <!-- Trust & Status Strip -->
+    <div class="trust-strip">
+      <div class="trust-pill">● All Fixora Booking &amp; Portal Systems Ready</div>
+      <h3>Reliable Local Help When You Need It Most</h3>
+      <p>Register skilled workers, toggle duty status, generate service OTPs, and track every booking in one place.</p>
+    </div>
+
+    <!-- Empty Space + Royal Calligraphy Thank You + Letter Sign-off -->
+    <div class="space-before-footer"></div>
+    <footer class="footer-box">
+      <div class="thank-you-calligraphy">Thank You</div>
+      <div class="signoff-right-wrap">
+        <div class="signoff-card">
+          <div class="signoff-label">Created by</div>
+          <div class="signoff-name-row">
+            <span class="signoff-dash">-</span>
+            <span class="signoff-calligraphy">Pranjal Ghosh</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    let workersData = [];
+    let bookingsData = [];
+    let activeVisit = null;
+
+    function notify(msg, isErr = false) {
+      const box = document.getElementById("globalToast");
+      box.textContent = msg;
+      box.className = "toast show " + (isErr ? "err" : "ok");
+      setTimeout(() => box.classList.remove("show"), 5000);
+    }
+
+    function switchTab(tabName) {
+      ["book", "join", "portal", "bookings"].forEach((name) => {
+        document.getElementById("panel-" + name).classList.toggle("active", name === tabName);
+        document.getElementById("tabBtn-" + name).classList.toggle("active", name === tabName);
+      });
+      if (tabName === "portal") renderPortal();
+      if (tabName === "bookings") fetchBookings();
+    }
+
+    function jumpToWorkspace(tabName) {
+      switchTab(tabName);
+      document.getElementById("workspaceSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function selectService(srv, btnEl) {
+      document.querySelectorAll(".srv-btn").forEach((b) => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      document.getElementById("filterWork").value = srv;
+      document.getElementById("regWork").value = srv;
+      switchTab("book");
+      renderWorkers();
+    }
+
+    function quickJumpTrade(srv) {
+      const targetBtn = Array.from(document.querySelectorAll(".srv-btn"))
+        .find((b) => b.textContent.includes(srv));
+      selectService(srv, targetBtn);
+      document.getElementById("workspaceSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function syncServiceDropdown() {
+      const srv = document.getElementById("filterWork").value;
+      document.querySelectorAll(".srv-btn").forEach((b) => {
+        b.classList.toggle("active", b.textContent.includes(srv));
+      });
+      renderWorkers();
+    }
+
+    function refreshStartPrice() {
+      const base = parseInt(document.getElementById("regPrice").value || 0, 10);
+      const visit = parseInt(document.getElementById("regVisit").value || 0, 10);
+      document.getElementById("startChargeText").innerHTML =
+        `Estimated starting charge shown to customers: <strong style="color:#FBBF24;">Rs ${base + visit}</strong>`;
+    }
+
+    async function fetchWorkers() {
+      const res = await fetch("/api/workers");
+      workersData = await res.json();
+      renderWorkers();
+      renderPortal();
+    }
+
+    async function fetchBookings() {
+      const res = await fetch("/api/bookings");
+      bookingsData = await res.json();
+      renderBookings();
+    }
+
+    function renderWorkers() {
+      const container = document.getElementById("workersContainer");
+      const srv = document.getElementById("filterWork").value;
+      const area = document.getElementById("filterArea").value.trim().toLowerCase();
+      const budget = parseInt(document.getElementById("filterBudget").value || 1500, 10);
+      const anyBudget = document.getElementById("anyBudget").checked;
+      const urgentFee = document.getElementById("urgentFlag").checked ? 100 : 0;
+
+      if (workersData.length === 0) {
+        container.innerHTML = `<div class="notice-box">No workers are registered yet. Switch to <strong>Join as Worker</strong> to add skilled workers.</div>`;
+        return;
+      }
+
+      const list = workersData
+        .filter((w) => w.is_online === 1)
+        .map((w) => ({ ...w, emergency_fee: urgentFee, total_price: w.price + w.inspection_fee + urgentFee }))
+        .filter((w) =>
+          w.work === srv &&
+          (!area || w.area.toLowerCase().includes(area)) &&
+          (anyBudget || w.total_price <= budget)
+        );
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="notice-box">No online <strong>${srv}</strong> matches your current filter. Try checking <strong>Any Budget</strong>, clearing area filter, or enabling workers in <strong>Worker Portal</strong>.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map((w) => `
+        <div class="worker-card">
+          <h3>👷 ${w.name} <span class="badge-gold">★ SKILLED WORKER</span> <span class="pill-on">● AVAILABLE</span></h3>
+          <p>⭐ ${w.rating} (${w.jobs} jobs completed) | ${w.exp} | Commute: ${w.vehicle}</p>
+          <p><strong>${w.work}</strong> | Area: ${w.area} | Phone: ${w.phone}</p>
+          <div class="calc-box">
+            <strong>Service Estimate:</strong> Base Charge Rs ${w.price} + Inspection/Visit Rs ${w.inspection_fee}${w.emergency_fee > 0 ? ` + Urgent Fee Rs ${w.emergency_fee}` : ""}
+          </div>
+          <p><span class="price-tag">Total: Rs ${w.total_price}</span></p>
+          <p style="color:#34D399; font-size:13px;">✅ Ready for Visit • ✅ OTP Verified Work</p>
+          <div class="card-btns">
+            <button type="button" class="btn btn-gold" onclick="bookWorker(${w.id})">Book Worker</button>
+            <button type="button" class="btn btn-dark" onclick="previewStatus(${w.id})">Visit Status</button>
+            <button type="button" class="btn btn-dark" onclick="notify('📞 Call ${w.name} at ${w.phone}')">Call</button>
+            <select id="payOpt_${w.id}" style="background:#1E293B; color:#FFFFFF; border:1px solid rgba(148,163,184,0.35); border-radius:12px; padding:10px;">
+              <option value="Cash">Cash</option>
+              <option value="UPI">UPI</option>
+              <option value="Card">Card</option>
+            </select>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function submitWorker() {
+      const payload = {
+        name: document.getElementById("regName").value,
+        phone: document.getElementById("regPhone").value,
+        work: document.getElementById("regWork").value,
+        area: document.getElementById("regArea").value,
+        price: parseInt(document.getElementById("regPrice").value || 400, 10),
+        inspection_fee: parseInt(document.getElementById("regVisit").value || 50, 10),
+        vehicle: document.getElementById("regVehicle").value,
+        exp: document.getElementById("regExp").value,
+      };
+      const res = await fetch("/api/workers", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) { notify(data.error, true); return; }
+
+      notify(data.message);
+      document.getElementById("regName").value = "";
+      document.getElementById("regPhone").value = "";
+      document.getElementById("regArea").value = "";
+      document.getElementById("regExp").value = "";
+      document.getElementById("filterWork").value = payload.work;
+      await fetchWorkers();
+      switchTab("book");
+    }
+
+    function renderPortal() {
+      const container = document.getElementById("portalContainer");
+      if (workersData.length === 0) {
+        container.innerHTML = `<div class="notice-box">No workers registered yet. Add workers in <strong>Join as Worker</strong>.</div>`;
+        return;
+      }
+      container.innerHTML = workersData.map((w) => `
+        <div class="portal-item">
+          <div>
+            👷 <strong style="color:#FFFFFF;">${w.name}</strong>
+            <span class="${w.is_online ? "pill-on" : "pill-off"}">${w.is_online ? "● AVAILABLE" : "● OFF DUTY"}</span>
+            <div style="font-size:13px; color:#94A3B8; margin-top:4px;">
+              ${w.work} | Area: ${w.area} | Base: Rs ${w.price} (+Rs ${w.inspection_fee} visit) | ⭐ ${w.rating} (${w.jobs} jobs)
+            </div>
+          </div>
+          <button type="button" class="btn ${w.is_online ? "btn-red" : "btn-green"}" onclick="toggleDuty(${w.id}, ${w.is_online ? 0 : 1})">
+            ${w.is_online ? "Set Off Duty" : "Set On Duty"}
+          </button>
+        </div>
+      `).join("");
+    }
+
+    async function toggleDuty(id, nextState) {
+      await fetch(`/api/workers/${id}/toggle`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ is_online: Boolean(nextState) }),
+      });
+      await fetchWorkers();
+    }
+
+    async function bookWorker(workerId) {
+      const customer_name = document.getElementById("custName").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+      const urgent = document.getElementById("urgentFlag").checked;
+      const payment = document.getElementById("payOpt_" + workerId)?.value || "Cash";
+
+      const res = await fetch("/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ worker_id: workerId, customer_name, address, payment, urgent }),
+      });
+      const data = await res.json();
+      if (!res.ok) { notify(data.error, true); return; }
+
+      activeVisit = { ...data.worker, total_price: data.total_price, otp: data.otp, booking_id: data.booking_id };
+      renderTracker();
+      notify(data.message);
+      await fetchBookings();
+    }
+
+    function previewStatus(workerId) {
+      const w = workersData.find((x) => x.id === workerId);
+      if (!w) return;
+      const urgentFee = document.getElementById("urgentFlag").checked ? 100 : 0;
+      activeVisit = {
+        ...w,
+        total_price: w.price + w.inspection_fee + urgentFee,
+        otp: Math.floor(1000 + Math.random() * 9000),
+        booking_id: null,
+      };
+      renderTracker();
+    }
+
+    function renderTracker() {
+      const box = document.getElementById("trackerBox");
+      if (!activeVisit) { box.style.display = "none"; return; }
+      const t = activeVisit;
+      box.style.display = "block";
+      box.innerHTML = `
+        <div class="tracker-card">
+          <h3 style="color:#FFFFFF;">👷 ${t.name} (${t.work}) is Assigned &amp; On The Way!</h3>
+          <p style="font-size:14px; color:#D1FAE5; margin-top:6px;">
+            <strong>Total Charge:</strong> Rs ${t.total_price} | <strong>Phone:</strong> ${t.phone} | <strong>Area:</strong> ${t.area}
+          </p>
+          <p style="font-size:13px; color:#A7F3D0; margin-top:4px;">
+            🛠️ Booking Confirmed ➡️ Technician Assigned ➡️ Heading to Address ➡️ Start Work with OTP
+          </p>
+          <div class="tracker-grid">
+            <div>
+              <strong style="font-size:13px; color:#ECFDF5;">Share this Service OTP when the worker arrives:</strong>
+              <div class="otp-code">${t.otp}</div>
+            </div>
+            <div>
+              <strong style="font-size:13px; color:#ECFDF5;">Complete or Cancel Service Visit:</strong>
+              <div style="margin: 8px 0;">
+                <label style="font-size:13px; color:#D1FAE5;">Rate worker (1 to 5): </label>
+                <input type="number" id="visitRating" min="1" max="5" step="0.5" value="5" style="width:72px; padding:5px 8px; border-radius:8px; border:1px solid #10B981; background:#0F172A; color:#FFFFFF;" />
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn btn-green" style="flex:1;" onclick="finishVisit()">✅ Work Completed</button>
+                <button type="button" class="btn btn-red" style="flex:1;" onclick="abortVisit()">❌ Cancel</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function finishVisit() {
+      if (activeVisit?.booking_id) {
+        const rating = parseFloat(document.getElementById("visitRating").value || 5);
+        await fetch(`/api/bookings/${activeVisit.booking_id}/complete`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ rating }),
+        });
+      }
+      activeVisit = null;
+      renderTracker();
+      notify("Work completed and rating saved!");
+      await fetchWorkers();
+      await fetchBookings();
+    }
+
+    async function abortVisit() {
+      if (activeVisit?.booking_id) {
+        await fetch(`/api/bookings/${activeVisit.booking_id}/cancel`, { method: "POST" });
+      }
+      activeVisit = null;
+      renderTracker();
+      notify("Booking cancelled.");
+      await fetchBookings();
+    }
+
+    function renderBookings() {
+      const container = document.getElementById("bookingsContainer");
+      if (bookingsData.length === 0) {
+        container.innerHTML = `<div class="notice-box">No service bookings yet.</div>`;
+        return;
+      }
+      container.innerHTML = bookingsData.map((b) => {
+        const emoji = b.status === "Booked" ? "🛠️" : b.status === "Completed" ? "✅" : "⚠️";
+        const ratingStr = b.rating !== null ? ` | Rated: ⭐ ${b.rating}` : "";
+        return `
+          <div class="worker-card">
+            <strong>${emoji} ${b.worker_name}</strong> (${b.work}) — <span class="price-tag" style="font-size:18px;">Total Rs ${b.total_price}</span>
+            <p style="font-size:13px; margin-top:6px;">Breakdown: Base Rs ${b.base_price} + Visit Rs ${b.inspection_fee} + Urgent Rs ${b.emergency_fee}</p>
+            <p style="font-size:13px;">Customer: ${b.customer_name} (${b.address}) | Payment: ${b.payment} | OTP: <strong>${b.otp}</strong> | Status: <strong>${b.status}</strong>${ratingStr}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    fetchWorkers();
+    fetchBookings();
+  </script>
+</body>
+</html>
