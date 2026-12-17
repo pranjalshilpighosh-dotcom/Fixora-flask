@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fixora</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="topbar">
+            <span class="gold">Fixora</span>
+            <span class="sub">Local Skilled Worker Marketplace &bull; Transparent Pricing &bull; OTP Safety</span>
+            <span class="gold">24/7 Service</span>
+        </div>
+
+        <div class="banner">
+            <h1>Fixora</h1>
+            <p>Home &amp; Local Services &mdash; Plumber, Electrician, Mason, Carpenter, Painter &amp; AC Mechanic</p>
+            <p>Verified Skilled Workers &bull; Clear Price Breakdown &bull; Safe Service OTP</p>
+        </div>
+
+        <div class="section-label">Quick Services (click to filter)</div>
+        <div class="quick-grid" id="quickServices">
+            <button type="button" class="quick-btn" data-service="Plumber">Plumber</button>
+            <button type="button" class="quick-btn" data-service="Electrician">Electrician</button>
+            <button type="button" class="quick-btn" data-service="Mason">Mason</button>
+            <button type="button" class="quick-btn" data-service="Carpenter">Carpenter</button>
+            <button type="button" class="quick-btn" data-service="Painter">Painter</button>
+            <button type="button" class="quick-btn" data-service="AC Mechanic">AC Mechanic</button>
+        </div>
+
+        <hr class="divider">
+
+        <div id="liveTrackingSection" class="hidden"></div>
+
+        <div class="nav-tabs" id="navTabs">
+            <button type="button" class="nav-tab active" data-tab="Book Worker">Book Worker</button>
+            <button type="button" class="nav-tab" data-tab="Join as Worker">Join as Worker</button>
+            <button type="button" class="nav-tab" data-tab="Worker Portal">Worker Portal</button>
+            <button type="button" class="nav-tab" data-tab="My Bookings">My Bookings</button>
+        </div>
+
+        <div id="alertBox" class="alert hidden"></div>
+
+        <!-- TAB 1: BOOK WORKER -->
+        <section id="tab-Book Worker" class="tab-panel active">
+            <h2>Available Skilled Workers Near You</h2>
+
+            <div class="filter-row-4">
+                <div class="field">
+                    <label for="serviceSelect">Select Service</label>
+                    <select id="serviceSelect">
+                        {% for srv in services %}
+                        <option value="{{ srv }}">{{ srv }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="areaInput">Filter by Area (optional)</label>
+                    <input type="text" id="areaInput" placeholder="e.g., Salt Lake, Howrah...">
+                </div>
+                <div class="field">
+                    <label for="maxPriceInput">Max Total Budget (Rs)</label>
+                    <input type="number" id="maxPriceInput" min="50" max="100000" step="50" value="1500">
+                </div>
+                <div class="field checkbox-field">
+                    <label class="inline-check">
+                        <input type="checkbox" id="anyBudgetCheck">
+                        <span>Any Budget</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="filter-row-3">
+                <div class="field">
+                    <label for="customerNameInput">Your Name *</label>
+                    <input type="text" id="customerNameInput" placeholder="Enter your name">
+                </div>
+                <div class="field">
+                    <label for="customerAddressInput">Your Address *</label>
+                    <input type="text" id="customerAddressInput" placeholder="House/Flat no., Street, Area">
+                </div>
+                <div class="field checkbox-field">
+                    <label class="inline-check">
+                        <input type="checkbox" id="urgentCheck">
+                        <span>Urgent / Same-Hour (+Rs 100)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div id="workersList"></div>
+        </section>
+
+        <!-- TAB 2: JOIN AS WORKER -->
+        <section id="tab-Join as Worker" class="tab-panel">
+            <h2>Register as a Skilled Worker on Fixora</h2>
+
+            <form id="joinWorkerForm">
+                <div class="form-grid-2">
+                    <div class="field">
+                        <label for="joinName">Full Name *</label>
+                        <input type="text" id="joinName" required>
+                    </div>
+                    <div class="field">
+                        <label for="joinPhone">Phone Number *</label>
+                        <input type="text" id="joinPhone" required>
+                    </div>
+                    <div class="field">
+                        <label for="joinWork">Profession / Trade</label>
+                        <select id="joinWork">
+                            {% for srv in services %}
+                            <option value="{{ srv }}">{{ srv }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="joinPrice">Base Service Charge (Rs)</label>
+                        <input type="number" id="joinPrice" min="50" max="100000" step="50" value="400">
+                    </div>
+                    <div class="field">
+                        <label for="joinArea">Work Area / Locality *</label>
+                        <input type="text" id="joinArea" required>
+                    </div>
+                    <div class="field">
+                        <label for="joinInspection">Inspection / Visit Charge (Rs)</label>
+                        <input type="number" id="joinInspection" min="0" max="5000" step="10" value="50">
+                    </div>
+                    <div class="field">
+                        <label for="joinVehicle">How Do You Commute?</label>
+                        <select id="joinVehicle">
+                            <option value="Bike">Bike</option>
+                            <option value="Cycle">Cycle</option>
+                            <option value="On Foot">On Foot</option>
+                            <option value="Auto">Auto</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="joinExp">Work Experience (e.g., 5 years)</label>
+                        <input type="text" id="joinExp" placeholder="e.g., 5 years">
+                    </div>
+                </div>
+
+                <div class="estimate-note" id="joinEstimateText">
+                    Estimated starting charge shown to customers: Rs 450
+                </div>
+
+                <button type="submit" class="btn-gold full-width">Register Worker</button>
+            </form>
+        </section>
+
+        <!-- TAB 3: WORKER PORTAL -->
+        <section id="tab-Worker Portal" class="tab-panel">
+            <h2>Worker Duty Status (Available / Off Duty)</h2>
+            <div id="workerPortalList"></div>
+        </section>
+
+        <!-- TAB 4: MY BOOKINGS -->
+        <section id="tab-My Bookings" class="tab-panel">
+            <h2>Service Booking History</h2>
+            <div id="bookingsList"></div>
+        </section>
+
+        <div class="footer-royal-pink">Pranjal Ghosh</div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
